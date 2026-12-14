@@ -23,3 +23,14 @@ in `Build/reports/`. Everything except the C code is the exact
 shipped material; decompiled output from the recovered ELFs is a
 reconstruction aid, not the original source. Autoboot works and can
 be used. See `Build/README.md` in the repository.
+
+## Companion app
+
+The desktop companion (installer, Wi-Fi updater, Themes editor, Logs
+and Media Manager) is published under
+[Releases](https://github.com/bAN0NYM0US/lumaXMB/releases): the
+Windows build is in `desktop-extras`, and the macOS build
+(`lumaXMB-Companion-macOS.dmg`, Apple silicon, macOS 12+) is in
+`companion-2.0-macos` — drag the app to Applications, and right-click
+Open on first launch if Gatekeeper warns. Its macOS sources live in
+`Companion/macOS/` in the repository.
