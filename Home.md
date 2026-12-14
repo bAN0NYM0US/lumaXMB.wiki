@@ -29,8 +29,14 @@ be used. See `Build/README.md` in the repository.
 The desktop companion (installer, Wi-Fi updater, Themes editor, Logs
 and Media Manager) is published under
 [Releases](https://github.com/bAN0NYM0US/lumaXMB/releases): the
-Windows build is in `desktop-extras`, and the macOS build
-(`lumaXMB-Companion-macOS.dmg`, Apple silicon, macOS 12+) is in
-`companion-2.0-macos` — drag the app to Applications, and right-click
-Open on first launch if Gatekeeper warns. Its macOS sources live in
-`Companion/macOS/` in the repository.
+Windows build is in `desktop-extras`, and the macOS
+(`lumaXMB-Companion-macOS.dmg`, Apple silicon, macOS 12+) and Linux
+(`lumaXMB-Companion-Linux.appimage` — make it executable and run it)
+builds are both in `companion-2.0-macos`. On macOS, drag the app to
+Applications, and right-click Open on first launch if Gatekeeper
+warns. Its shared macOS/Linux sources live in `Companion/` in the
+repository.
+
+To build the Companion yourself instead of using a precompiled
+download, see "Building the Companion app" on [[Building on macOS]]
+and [[Building on Linux]].

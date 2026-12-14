@@ -79,3 +79,51 @@ Autoboot works and can be used.
 ```bash
 unzip your-file.vpk -d unpacked/
 ```
+
+## Building the Companion app for macOS
+
+The desktop Companion is published prebuilt in the
+[`companion-2.0-macos`](https://github.com/bAN0NYM0US/lumaXMB/releases/tag/companion-2.0-macos)
+release (`lumaXMB-Companion-macOS.dmg`, Apple silicon, macOS 12+).
+To build it yourself from the shared sources in `Companion/` in the
+repository instead:
+
+Prerequisites: Python 3.12 with Tk. The first build downloads the
+build dependencies (PyInstaller, Pillow, numpy) into a local
+virtualenv from `Companion/requirements.txt`.
+
+```bash
+git clone https://github.com/bAN0NYM0US/lumaXMB.git
+cd lumaXMB/Companion
+
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m PyInstaller --noconfirm --clean companion-macos.spec
+codesign --force --deep -s - "dist/lumaXMB Companion.app"
+```
+
+Run `dist/lumaXMB Companion.app`, or run from source:
+
+```bash
+.venv/bin/python companion.py
+```
+
+Settings, the pairing key and logs live in
+`~/Library/Application Support/lumaXMB Companion/`.
+
+Optional: make the distributable disk image yourself:
+
+```bash
+mkdir dmg-root
+cp -R "dist/lumaXMB Companion.app" dmg-root/
+ln -s /Applications dmg-root/Applications
+hdiutil create -volname "lumaXMB Companion" -srcfolder dmg-root \
+    -ov -format UDZO lumaXMB-Companion-macOS.dmg
+```
+
+Smoke test (opens the window, walks every tab, writes a JSON report
+and closes):
+
+```bash
+.venv/bin/python companion.py --smoke-test --report report.json
+```
