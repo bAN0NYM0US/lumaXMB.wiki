@@ -1,6 +1,6 @@
 # Building on macOS
 
-These steps rebuild `lumaXMB-Installer-2.57.vpk` (the one unified
+These steps rebuild `lumaXMB-Installer-2.58.vpk` (the one unified
 build) from the tree in the repository's `Build/` folder. They use
 only Python 3's standard library plus `curl`/`unzip` — no Windows
 tooling involved.
@@ -26,16 +26,17 @@ cd lumaXMB/Build
 ## 2. Build and verify
 
 ```bash
-bash tools/build-2.57.sh
+bash tools/build-2.58.sh
 ```
 
-On the first run the script downloads reference payloads from a
-previous public release (they embed original build‑machine
-identifiers inside the shipped binaries/metadata, so they are not
-stored in the repository — see `Build/README.md`), hash‑verifies
-them against `assets/bundle/manifest.json`, and caches them in
-`.cache/`. It then builds the inner package deterministically from
-`inner-src/` and packs the outer VPK. Later builds run offline.
+On the first run the script downloads `resources.zip` from the
+previous public release (see `Build/README.md`), hash‑verifies it
+and the other payloads against `assets/bundle/manifest.json`, and
+caches it in `.cache/`. The patched inner frontend `eboot.bin` is
+committed in the tree. It then builds the inner package
+deterministically from `inner-src/` and packs the outer VPK,
+asserting the output SHA‑256 matches the published 2.58 release.
+Later builds run offline.
 
 Expected verification lines:
 
@@ -44,9 +45,10 @@ OK   assets/bundle/resources.zip
 OK   inner frontend eboot.bin
 OK   assets/bundle/LUMAPSP01.vpk
 OK   assets/bundle/LUMAXMB01.vpk
-packed 38 files -> out/lumaXMB-Installer-2.57.vpk (...)
-SHA-256: <hash of your build>
-DONE: out/lumaXMB-Installer-2.57.vpk
+packed 38 files -> out/lumaXMB-Installer-2.58.vpk (...)
+SHA-256: 660da478e72780e1d6060cc7aba9975479d7593b90099a491e1ea332b9e5c933
+OK  matches published 2.58 release
+DONE: out/lumaXMB-Installer-2.58.vpk
 ```
 
 Packing is deterministic (fixed zip timestamps/order): the same
@@ -54,15 +56,20 @@ contents produce the same bytes on any machine.
 
 ## 3. Install and test
 
-Copy `out/lumaXMB-Installer-2.57.vpk` to your Vita (USB via
+Copy `out/lumaXMB-Installer-2.58.vpk` to your Vita (USB via
 VitaShell or FTP), install it, and run Test Utility. It detects
 your system automatically — there is only one build to download.
-Autoboot works and can be used.
+Autoboot works and can be used. Open Test Utility and choose
+**Install or update lumaXMB** — one click installs everything, then
+the Vita reboots automatically into lumaXMB. If a game fails to
+launch, reboot once (autoboot reinitializes the backend). Hold
+Circle during boot to open LiveArea for that boot only; as a
+failsafe, boot with plugins disabled.
 
 ## Editing assets
 
 - Outer installer assets (images, sounds): edit under `Build/vpk-src/`,
-  then re-run `bash tools/build-2.57.sh`.
+  then re-run `bash tools/build-2.58.sh`.
 - Inner assets: edit under `Build/inner-src/LUMAXMB01/`. The script
   rebuilds the inner package from `inner-src/` and hash‑verifies it
   against `assets/bundle/manifest.json` — if you changed inner files,
